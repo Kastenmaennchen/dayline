@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayline · Daily features</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1140px,91%);background:#faf9f4;color:#172222;font:16px Arial,sans-serif}a{color:inherit;text-underline-offset:4px}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:20px}header{padding:23px 0;border-bottom:3px solid}header>a{font:bold 42px Georgia;letter-spacing:-3px;text-decoration:none}header b,small,#content>p:first-child:first-letter{color:#c33719}nav,button,footer{font:bold 14px Arial}small{font: bold 13px monospace;letter-spacing:1.5px;text-transform:uppercase}main{padding:44px 0 0}.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:5%;border-bottom:1px solid;padding-bottom:38px}h1,h2,p{font-family:Georgia,serif}h1{font-size:clamp(42px,5vw,76px);letter-spacing:-.05em;line-height:1;margin:22px 0;text-wrap:balance}h2{font-size:31px;letter-spacing:-1px;margin:40px 0 12px}p{font-size:21px;line-height:1.64;margin:0 0 21px}.hero p{line-height:1.38;color:#455150}.meta{font-size:14px;line-height:2}.art{background:#ff6036;width:100%;display:block}article,section{max-width:680px;margin:42px auto;overflow-wrap:anywhere}#content>p:first-child:first-letter{float:left;font:bold 78px/.82 Georgia;margin:7px 9px 0 0}section,footer{border-top:1px solid;padding:18px 0}section h2{margin-top:7px}section a{display:block;padding:10px 0}input,textarea,button{padding:13px;font:inherit;border:1px solid #969993;border-radius:4px}input,textarea{width:100%;margin:7px 0 15px;background:white}textarea{resize:vertical}button{background:#172222;color:white;cursor:pointer;border:none}button:hover{background:#ae3519}button:disabled{opacity:.6}#posts div{border-top:1px solid #ccc;padding:20px 0}#posts p{white-space:pre-wrap;font-size:18px;margin:6px 0}#notice{margin:18px 0;color:#604631}#archive a{font:22px Georgia}footer{margin-top:70px}label{font-weight:bold;font-size:14px}
+@media(max-width:760px){.hero{display:flex;flex-direction:column;gap:23px}.art{max-height:270px;object-fit:cover}header>a{font-size:34px}nav{gap:12px}main{padding-top:27px}p{font-size:19px}}
+</style>
+<header><a href="./">Dayline<b>.</b></a><nav><a href="#archive">Archive</a><a href="#comments">Comments ↓</a></nav></header>
+<main><div class="hero"><div><small id="topic"></small><h1>Loading edition…</h1><p id="deck"></p><div class="meta" id="meta"></div></div>
+<svg class="art" viewBox="0 0 480 380" aria-hidden="true">
+<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#192523"/></pattern>
+<g id="frame"><rect width="228" height="254" fill="#fff5da" stroke="#152320" stroke-width="3"/><path fill="#142725" d="M14 14H214V222H14Z"/><circle fill="#ff6036" cx="139" cy="90" r="55"/><path fill="#fff5da" d="M14 193L88 91L161 192L196 151L214 181V222H14Z"/><path fill="url(#dots)" d="M88 91L161 192L196 151L214 181V222H126Z"/></g></defs>
+<circle fill="url(#dots)" cx="237" cy="191" r="177"/><use href="#frame" transform="translate(48 112) rotate(-19)"/><use href="#frame" transform="translate(116 60) rotate(-3)"/><use href="#frame" transform="translate(197 39) rotate(13)"/>
+<path stroke="#fff5da" stroke-width="4" fill="#132320" d="M320 217L398 265L363 273L388 318L366 329L343 282L319 310Z"/></svg></div>
+<article id="content"></article><section id="sources"><small>Sources</small></section>
+<section id="comments"><h2>Comments</h2><form><label>Display name<input required maxlength="40" name="author" placeholder="Your name or nickname"></label><label>Comment<textarea required maxlength="1500" name="body" rows="4" placeholder="What’s your take?"></textarea></label><div class="row"><span>Posts are public.</span><button disabled>Post comment</button></div></form><div role="status" id="notice"></div><div id="posts"></div></section>
+<section id="archive"><h2>Edition archive</h2></section></main>
+<footer>DAYLINE · AI-written daily features <a href="#">Back to top ↑</a></footer>
+<script>const first = {
+"day":"2026-12-31","topic":"Artificial intelligence",
+"title":"Can an AI image survive a hundred edits?",
+"deck":"Alibaba’s new Qwen model takes on a familiar frustration for designers. Ask for one small change and the rest of the picture can drift.",
+"sections":[
+["","Imagine a photographer who has spent an afternoon getting a product shot right. The bottle sits exactly where it should, a thin reflection traces its shoulder and the small print is legible. Then the client asks for a winter background. The first revision looks convincing, until someone notices that the cap has acquired a ridge and the last letter of the brand name has changed.",
+"That imaginary bottle illustrates a problem that can be hard to spot in a gallery of finished AI artwork. A single picture can look excellent on its own and still be useless as the next version of a design. The test comes when someone asks for a change."],
+["What carries over from one frame to the next","On December 30, Alibaba introduced Qwen-Image-3.5. The team put an unusually long editing sequence at the center of the launch, showing how an image evolves through a hundred revisions. In one demonstration, a game of Chinese chess in a Shanghai alley becomes a battlefield.",
+"That makes for a striking visual story. It also leaves a practical question open. A sequence that deliberately changes the scene gives the model plenty of room to improvise. A designer working with a real product might have far less freedom. Even a subtle change to the shape of the packaging could mean starting over."],
+["Ten references and one crowded brief","The model can accept up to ten reference images in a request, according to Alibaba. Think of a small shop assembling a holiday catalogue. Its staff might have individual photos of a mug, a teapot and a tray, all taken on different days. A single group shot needs to reconcile the different shadows and camera angles while keeping the mug small enough to fit on the tray.",
+"Translation introduces another constraint. A short English headline can take up two lines in German. Making room for it might involve shifting the product to one side or changing the crop. Alibaba shows examples of adapting advertising layouts across languages. A native speaker would still need to check the copy, and someone familiar with the product would need to inspect the result."],
+["A test worth running","For a team considering a switch, a modest experiment could answer more than a highlight reel. Start with a real campaign that has already gone to print. Give the model the original assets and replay the actual requests that came back from the client. Keep every output, including the ones that would normally go into the bin.",
+"After each round, compare the label, silhouette and proportions with the original photograph. Then count the minutes spent repairing errors. If the third revision quietly changes the logo, every version that follows may inherit the mistake.",
+"Alibaba’s examples show what its team achieved. They leave the success rate on an ordinary working day unanswered. For the photographer with a winter deadline, the most valuable result might be a thoroughly unremarkable one. The snow arrives, and the bottle stays exactly as it was."]],
+"sources":[["Qwen Team · December 30, 2026","https://qwen.ai/blog?id=qwen-image-3.5"]]
+}
+const api='https://hrjriwmncyopvfoluksw.supabase.co', key='sb_publishable_m1pyqRJ7MAIIUkB3H95dWg_FoLIvsWJ'
+const $=s=>document.querySelector(s)
+function add(parent,tag,value){
+ const e=document.createElement(tag)
+ e.textContent=value
+ parent.append(e)
+ return e
+}
+async function request(path,data){
+ const r=await fetch(api+'/rest/v1/'+path,{method:data?'POST':'GET',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!r.ok)throw Error(r.status)
+ if(!data)return r.json()
+}
+const date=d=>new Date(d+'T12:00Z').toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'})
+async function start(){
+ let list=[first], live=false
+ const wanted=new URLSearchParams(location.search).get('edition')
+ let item=first
+ try{
+  if(api){
+   list=await request('editions?select=day,title&order=day.desc')
+   const day=wanted||list[0].day
+   if(!/^\d{4}-\d\d-\d\d$/.test(day))throw Error()
+   const [edition]=await request('editions?day=eq.'+day)
+   if(!edition)throw Error()
+   item=edition
+   live=true
+  }
+ }catch{$('h1').before('Offline · Launch edition')}
+ const {title,topic,deck,day,sections,sources}=item
+ document.title=title+' | Dayline'
+ $('h1').textContent=title
+ $('#topic').textContent=topic
+ $('#deck').textContent=deck
+ $('#meta').textContent=date(day)+'   ·   '+Math.ceil(sections.flat().join(' ').split(/\s+/).length/220)+' min read   ·   Dayline'
+ for(const [heading,...paragraphs] of sections){
+  if(heading)add($('#content'),'h2',heading)
+  for(const p of paragraphs)add($('#content'),'p',p)
+ }
+ for(const [name,url] of sources)if(/^https:\/\//.test(url))add($('#sources'),'a',name+' ↗').href=url
+ for(const e of list)add($('#archive'),'a',date(e.day)+' — '+e.title).href='?edition='+e.day
+ const notice=$('#notice'),form=$('form'),submit=$('button')
+ if(!live){notice.textContent=api?'Comments unavailable offline.':'Preview only. Comments need a database connection.';return}
+ async function refresh(){
+  try{
+   const comments=await request('comments?day=eq.'+day+'&order=created_at.desc&limit=100')
+   $('#posts').replaceChildren()
+   for(const c of comments){
+    const row=add($('#posts'),'div','')
+    add(row,'strong',c.author)
+    add(row,'span',' · '+new Date(c.created_at).toLocaleString())
+    add(row,'p',c.body)
+   }
+   notice.textContent=comments.length?'Newest comments first (up to 100)':'Be the first to comment.'
+  }catch{notice.textContent='Cannot load comments. Refresh to retry.'}
+ }
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const author=form.elements.author.value.trim(),body=form.elements.body.value.trim()
+  if(!author||!body){notice.textContent='Enter a name and a comment.';return}
+  submit.disabled=true
+  try{
+   await request('comments',{day,author,body})
+   form.elements.body.value=''
+   await refresh()
+  }catch{notice.textContent='Could not post. Check for duplicates or try again later.'}
+  finally{submit.disabled=false}
+ }
+ await refresh()
+ submit.disabled=false
+}
+start()
+</script></html>
